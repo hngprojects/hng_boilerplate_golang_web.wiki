@@ -12,6 +12,7 @@ Welcome to the HNG Boilerplate Golang Web project! This project provides a struc
 This boilerplate is designed to help you quickly set up and start developing your web applications with Golang. It includes essential features and a clean structure to support both small and large projects.
 
 ## Quick Links
+- [Introduction](Introduction.md)
 - [Getting Started](Getting_Started.md)
 - [Project Structure](Project_Structure.md)
 - [Configuration](Configuration.md)
