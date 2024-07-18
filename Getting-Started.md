@@ -38,6 +38,7 @@ Before you start, ensure you have the following:
 # Running the Application
 
 ## Steps to Start the Application
+
 1. **Ensure PostgreSQL Instances are Running**:
     Make sure both your main and test PostgreSQL instances are up and running.
 
