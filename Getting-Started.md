@@ -30,9 +30,28 @@ Before you start, ensure you have the following:
     TEST_DB_NAME=test_db
     ```
 
-4. **Run the Application**:
+
+### Running_the_Application.md
+
+**Running Locally**
+```markdown
+# Running the Application
+
+## Steps to Start the Application
+1. **Ensure PostgreSQL Instances are Running**:
+    Make sure both your main and test PostgreSQL instances are up and running.
+
+2. **Populate the `app.env` File**:
+    Ensure all necessary environment variables are set in `app.env`.
+
+3. **Run the Application**:
+    From the project root, run:
     ```sh
     go run main.go
     ```
 
-Your application should now be running locally. Access it via `http://localhost:8080`.
+The application will start and be accessible at `http://localhost:8080`.
+
+## Example Output
+Upon successful startup, you should see logs indicating that the server is running:
+
