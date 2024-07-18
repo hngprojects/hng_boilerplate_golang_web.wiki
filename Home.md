@@ -14,8 +14,8 @@ This boilerplate is designed to help you quickly set up and start developing you
 ## Quick Links
 - [Introduction](Introduction.md)
 - [Getting Started](2.-Getting-Started)
-- [Project Structure](Project_Structure.md)
-- [Configuration](Configuration.md)
+- [Project Structure](3.-Project-Structure)
+- [Configuration](4.-Environment)
 - [Running the Application](Running_the_Application.md)
 - [Testing](Testing.md)
 - [Contributing](Contributing.md)
