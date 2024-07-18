@@ -13,7 +13,7 @@ This boilerplate is designed to help you quickly set up and start developing you
 
 ## Quick Links
 - [Introduction](Introduction.md)
-- [Getting Started](2.-Getting_Started.md)
+- [Getting Started](2. Getting Started)
 - [Project Structure](Project_Structure.md)
 - [Configuration](Configuration.md)
 - [Running the Application](Running_the_Application.md)
