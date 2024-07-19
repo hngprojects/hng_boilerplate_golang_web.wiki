@@ -18,7 +18,7 @@ This boilerplate is designed to help you quickly set up and start developing you
 - [Environment](4.-Environment)
 - [Testing](5.-Testing)
 - [Deployment](6.-Deployment)
-- [Continous Integration](6.-Continous-Integration)
+- [Continous Integration](7.-Continous-Integration)
 - [Contributing](Contributing)
 - [License](License)
 - [FAQs](FAQs)
