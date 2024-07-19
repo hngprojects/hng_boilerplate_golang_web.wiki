@@ -1,6 +1,6 @@
 
-### Contributing.md
-```markdown
+### Contributing
+
 # Contributing
 
 We welcome contributions to the HNG Boilerplate Golang Web project! Here’s how you can contribute:
@@ -41,3 +41,10 @@ We welcome contributions to the HNG Boilerplate Golang Web project! Here’s how
 - Ensure your code follows the project’s style guidelines.
 - Include tests for any new features or bug fixes.
 - Write clear, concise commit messages.
+
+## Code of Conduct
+- Be respectful to others
+- No harassment or discrimination
+
+## Issue Tracking
+- Open an issue on GitHub to report bugs or request features
