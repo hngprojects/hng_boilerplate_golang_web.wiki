@@ -96,3 +96,128 @@ volumes:
 ```
 
 This setup provides a standardized and scalable approach to managing deployments across different environments, ensuring that each environment is configured according to its specific requirements.
+
+
+## PR Deploy GitHub Action
+
+The PR Deploy GitHub Action is a tool designed to automate the deployment of pull requests into Docker containers. This allows us to test changes in isolated environments before merging them into the main codebase.
+
+**1. Overview**
+
+The PR Deploy GitHub Action automates the process of deploying pull requests to a server by building Docker images and running them in isolated Docker containers. This action is particularly useful for staging environments where one needs to verify the functionality of new code before it is merged.
+
+**2. Installation and Setup**
+
+To set up the PR Deploy GitHub Action, follow these steps:
+
+1. Add PR Deploy to Your Repository:
+    - Create a .github/workflows/pr-deploy.yml file in your repository.
+    - This file will define the GitHub Actions workflow that will be triggered by pull requests.
+
+2. Example Workflow File:
+Below is a basic example of how to configure the workflow file to use PR Deploy:
+
+```
+name: PR Deploy
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+
+jobs:
+  deploy-pr:
+    environment: 
+      name: production
+    #   url: ${{ steps.deploy.outputs.preview-url }}
+    runs-on: ubuntu-latest
+    env:
+      SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+
+    steps:
+      - name: Checkout to branch
+        uses: actions/checkout@v4
+      - id: deploy
+        name: Pull Request Deploy
+        uses: hngprojects/pr-deploy@main
+        with:
+          server_host: ${{ env.SSH_HOST }}
+          server_username: ${{ env.SSH_USERNAME }}
+          server_password: ${{ secrets.SERVER_PASSWORD }}
+          server_port: ${{ env.SSH_PORT }}
+          comment: true
+          context: '.'
+          dockerfile: 'Dockerfile'
+          exposed_port: '8019'
+          # host_volume_path: '/var/'
+          # container_volume_path: '/var/'
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Print Preview Url
+        run: |
+          echo "Preview Url: ${{ steps.deploy.outputs.preview-url }}"
+```
+
+**3. Configuration Details**:
+
+**Inputs**:
+* server_host: The IP address or hostname of the server where the Docker container will be deployed.
+* server_username: The SSH username for accessing the server.
+* server_password: The SSH password for accessing the server.
+* server_port: The SSH port on the server (default is 22).
+* context: The build context for the Docker image. This should be the path where the Dockerfile is located.
+* dockerfile: The name of the Dockerfile to use.
+* exposed_port: The port to expose the application within the Docker container.
+* host_volume_path: The path on the host machine where the Docker container should mount volumes.
+* container_volume_path: The path inside the Docker container where volumes should be mounted.
+* github_token: The GitHub token, which is automatically generated and should not be declared manually.
+
+**Outputs**:
+* preview-url: A URL where the deployed pull request can be previewed.
+
+**Secrets**:
+* The SSH credentials (SERVER_HOST, SERVER_USERNAME, SERVER_PASSWORD, and SERVER_PORT) should be stored securely in GitHub Secrets.
+
+**4. Deploying Pull Requests**:
+
+When a pull request is opened, synchronized, or reopened, this workflow will:
+- Checkout the pull request branch.
+- Build the Docker image using the specified Dockerfile and context.
+- Save the Docker image as a tar file and upload it to the server using SCP.
+- Load the Docker image on the server and deploy it by running the container.
+- Optionally, the action can post a comment on the pull request with the status of the deployment and the preview URL.
+
+**5. Troubleshooting**
+
+* Permission Denied (Publickey):
+  - Ensure that the SSH key is correctly set up on the server and that the corresponding private key is added as a GitHub Secret.
+
+* Docker Image Issues:
+  - Make sure that the context and dockerfile paths are correct and that all necessary files are included in the Docker build context.
+
+* Deployment Failures:
+  - Check the logs in GitHub Actions and on the server for more detailed error messages. Ensure that the Docker container is correctly configured to handle the environment variables and volumes.
+
+
+## Dora Metrics Setup.
+
+### Why Are DORA Metrics Important?
+
+When running CI/CD pipelines, it's vital to assess their performance. Key aspects include how quickly changes reach production, how efficiently outages are managed, and how often new changes lead to failures. DORA metrics have emerged as a standard for evaluating these factors, offering a comprehensive view of software delivery effectiveness. These metrics are divided into three key areas:
+
+**Velocity**
+
+1. Deployment Frequency: This metric gauges how often deployments happen. Frequent deployments suggest rapid delivery of features and fixes to users, indicating smaller and more manageable changes that typically lead to fewer issues.
+
+2. Mean Lead Time for Changes: This measures the average time it takes for a change (commit) to go through the pipeline to production. Shorter lead times mean faster delivery of features and fixes, which is crucial for maintaining a competitive edge.
+
+**Stability**
+
+1. Change Failure Rate: This metric shows the percentage of deployments to production that cause failures. A lower failure rate indicates effective validation processes before deployment, leading to a smoother user experience and continuous improvement.
+
+2. Mean Time to Recovery (MTTR): This tracks the time it takes to recover from a production failure. A shorter MTTR minimizes the impact on users and reduces financial losses, demonstrating the team's ability to manage and resolve issues swiftly.
+
+**Reliability**
+
+Reliability encompasses various operational aspects of a service beyond deployment. These metrics are linked to service level objectives (SLOs) to ensure consistent performance. Due to its extensive scope, reliability was not included in our project
