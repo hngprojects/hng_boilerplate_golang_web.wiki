@@ -2,8 +2,9 @@
 
 ### Overview
 
-Recent changes were made to our CI/CD pipeline to better support Dora Metrics and improve deployment workflows. 
-The initial setup involved using the CI/CD pipeline to automate the build, test, and deployment process for a Go application. The pipeline is triggered by pushes or pull requests to the `dev` branch and consists of two main jobs:
+Recent updates were made to our CI/CD pipeline to enhance support for Dora Metrics and optimize deployment workflows. Initially, the focus was on automating the build, test, and deployment process for the Go backend application within the golang boilerplate repository. The new setup now involves compressing Docker artifacts for each branch—dev, staging, and main—within the golang boilerplate repository and then decompressing and building the updated containers on the Telex app's remote server.
+
+The old pipeline was triggered by pushes or pull requests to the `dev` branch and consists of two main jobs:
 
 1. **Build and Test Job:**
    - Runs on `ubuntu-latest`.
@@ -33,7 +34,7 @@ The new workflow is more robust and supports multiple environments by employing 
 
 1. **Multi-Environment Support:** 
    - Separate Docker Compose files are used for Development, Staging, and Production, each configured with environment-specific settings.
-   - Docker images are now built on a dedicated server and pushed to the main telex app remote server, ensuring consistency across environments.
+   - Docker images are now built from the golang boilerplate server and pushed to the main telex app remote server, ensuring consistency across environments.
 
 2. **CI/CD Pipeline:**
    - **Build Docker Image:** The pipeline builds the Docker image using the Docker Compose file for the specified environment. The image is then compressed and uploaded as an artifact.
