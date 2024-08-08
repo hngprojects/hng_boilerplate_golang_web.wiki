@@ -1,9 +1,9 @@
-### Dora Metrics and Workflow Configuration Changes
+## Dora Metrics and Workflow Configuration Changes
 
-#### Overview
+### Overview
 
 Recent changes were made to our CI/CD pipeline to better support Dora Metrics and improve deployment workflows. 
-#### The initial setup involved using the CI/CD pipeline to automate the build, test, and deployment process for a Go application in a **development environment**. The pipeline is triggered by pushes or pull requests to the `dev` branch and consists of two main jobs:
+The initial setup involved using the CI/CD pipeline to automate the build, test, and deployment process for a Go application. The pipeline is triggered by pushes or pull requests to the `dev` branch and consists of two main jobs:
 
 1. **Build and Test Job:**
    - Runs on `ubuntu-latest`.
@@ -17,8 +17,6 @@ Recent changes were made to our CI/CD pipeline to better support Dora Metrics an
    - Clones or pulls the latest code from the `dev` branch.
    - Runs a deployment script with environment-specific parameters.
 
-The new workflow leverages Docker Compose to manage environment-specific configurations.
-
 #### Previous Development Workflow
 
 In the previous workflow, the Docker image for the Go application was built using a Dockerfile. The pipeline was designed to handle deployments of several environment and involved the following steps:
@@ -29,29 +27,30 @@ In the previous workflow, the Docker image for the Go application was built usin
 This setup was streamlined for multi environment, with the Dockerfile providing a uniform build process.
 
 #### New Development Workflow
-
+![image](https://github.com/user-attachments/assets/75b6f347-9766-4ae8-adad-c38f576854b1)
+The new workflow leverages Docker Compose to manage environment-specific configurations.
 The new workflow is more robust and supports multiple environments by employing different Docker Compose files tailored for each environment. Here's an overview of the key changes:
 
 1. **Multi-Environment Support:** 
    - Separate Docker Compose files are used for Development, Staging, and Production, each configured with environment-specific settings.
-   - Docker images are now built on a dedicated server and pushed to the remote server, ensuring consistency across environments.
+   - Docker images are now built on a dedicated server and pushed to the main telex app remote server, ensuring consistency across environments.
 
 2. **CI/CD Pipeline:**
    - **Build Docker Image:** The pipeline builds the Docker image using the Docker Compose file for the specified environment. The image is then compressed and uploaded as an artifact.
-   - **Upload and Deploy:** The image is transferred to the remote server, where it is decompressed and loaded. Docker Compose is then used to spin up the application in the appropriate environment.
+   - **Upload and Deploy:** The image is transferred to the main telex app remote server, where it is decompressed and loaded. Docker Compose is then used to spin up the application in the appropriate environment.
 
 #### Example of Workflow Changes
 
 **Old Development CI/CD Workflow:**
 
-The previous workflow included a single job to build, test, and deploy the Go application for the development environment. This setup utilized environment variables and services like PostgreSQL and Redis within the GitHub Actions workflow.
+The previous workflow included a single job to build, test, and deploy the Go application for the various environments. This setup utilized environment variables and services like PostgreSQL and Redis within the GitHub Actions workflow.
 
 **New Development CI/CD Workflow:**
 
 The new workflow is divided into multiple jobs:
 1. **Build Docker Image:** Builds the Docker image for the Go application and saves it as a compressed file.
 2. **Upload Docker Image:** Transfers the Docker image to the remote server.
-3. **Deploy Application:** Runs the Docker Compose file on the remote server to deploy the application in the development environment.
+3. **Deploy Application:** Runs the Docker Compose file on the remote server to deploy the application in various environments.
 
 #### Docker Compose Example for Development
 
