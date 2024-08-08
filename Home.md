@@ -19,7 +19,7 @@ This boilerplate is designed to help you quickly set up and start developing you
 - [Testing](5.-Testing)
 - [Deployment](6.-Deployment)
 - [Continous Integration](7.-Continuous-Integration)
-- [Comprehensive Monitoring Setup with Grafana and Prometheus](8.-Comprehensive Monitoring Setup with Grafana and Prometheus)
+- [Comprehensive Monitoring Setup with Grafana and Prometheus](https://github.com/hngprojects/hng_boilerplate_golang_web/wiki/8.-Comprehensive-monitoring-with-Prometheus-and-Grafana)
 - [Contributing](Contributing)
 - [License](License)
 - [FAQs](FAQs)
