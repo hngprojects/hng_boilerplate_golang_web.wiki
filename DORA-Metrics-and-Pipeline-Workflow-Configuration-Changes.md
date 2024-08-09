@@ -289,7 +289,7 @@ sum(rate(github_deployments_duration{job="golang-dora-exporter", status="failure
 ```
 <img width="568" alt="change failure rate" src="https://github.com/user-attachments/assets/620d27c0-39e5-4fdf-8c4a-2e14562e5626">
 
-4. Mean time to recovery
+4. Mean Time to Recovery
 
 The mean time to recover from failures.
 
