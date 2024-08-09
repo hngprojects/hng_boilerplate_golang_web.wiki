@@ -262,33 +262,41 @@ This implementation runs by default on port 8090 and exposes a webhook endpoint 
 
 1. Deployment Frequency
 
-This query gets the total deployments for the DORA exporter job in the past 24 hours
+This query gets the total deployments for the DORA exporter job in the past 24 hours.
 
 ```
 sum(increase(github_deployments_total{job="golang-dora-exporter"}[24h]))
 ```
+<img width="567" alt="deployment frequency" src="https://github.com/user-attachments/assets/88e75995-b1ae-462e-be47-fa1720acc5aa">
 
-2. Lead time
 
-A ratio of the total time it takes for deployments to the total number of deployments
+2. Lead Time for Changes
+
+A ratio of the total time it takes for deployments to the total number of deployments.
 ```
 sum(rate(github_deployments_duration_sum{job="golang-dora-exporter"}[1h])) / 
 sum(rate(github_deployments_total{job="golang-dora-exporter"}[1h]))
 ```
+<img width="580" alt="lead time for changes" src="https://github.com/user-attachments/assets/c8da4d24-8ae2-48e3-a405-13104a2ef385">
+
 
 3. Change Failure Rate
 
-This is the ratio of the rate of failed deployment to the rate of total deployment change
+This is the ratio of the rate of failed deployments to the rate of total deployments change.
 
 ```
 sum(rate(github_deployments_duration{job="golang-dora-exporter", status="failure"}[24h]))/sum(rate(github_deployments_total{job="golang-dora-exporter"}[24h]))
 ```
+<img width="568" alt="change failure rate" src="https://github.com/user-attachments/assets/620d27c0-39e5-4fdf-8c4a-2e14562e5626">
 
 4. Mean time to recovery
 
-The mean time to recover from failures:
+The mean time to recover from failures.
 
 ```
 1 / (sum(rate(github_deployments_total{job="golang-dora-exporter"}[24h])))
 ```
+<img width="577" alt="mean time to recovery" src="https://github.com/user-attachments/assets/cd9e63c2-f259-4dda-b589-1d64da56dc84">
+
+
 
