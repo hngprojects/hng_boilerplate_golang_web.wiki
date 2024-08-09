@@ -202,6 +202,13 @@ When a pull request is opened, synchronized, or reopened, this workflow will:
 
 ## Dora Metrics Setup.
 
+DORA metrics are a set of metrics proposed by the DevOps Research Assessment group to help DevOps teams find areas in their processes that could be improved. DORA defines four metrics:
+
+1. Deployment frequency
+2. Lead time
+3. Change failure rate
+2. Mean-time-to-Recovery
+
 ### Why Are DORA Metrics Important?
 
 When running CI/CD pipelines, it's vital to assess their performance. Key aspects include how quickly changes reach production, how efficiently outages are managed, and how often new changes lead to failures. DORA metrics have emerged as a standard for evaluating these factors, offering a comprehensive view of software delivery effectiveness. These metrics are divided into three key areas:
