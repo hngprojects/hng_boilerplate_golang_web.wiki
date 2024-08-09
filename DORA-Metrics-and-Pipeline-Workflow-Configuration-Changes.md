@@ -228,3 +228,67 @@ When running CI/CD pipelines, it's vital to assess their performance. Key aspect
 **Reliability**
 
 Reliability encompasses various operational aspects of a service beyond deployment. These metrics are linked to service level objectives (SLOs) to ensure consistent performance. Due to its extensive scope, reliability was not included in our project
+
+
+## Setting up DORA Metrics
+
+You can set up DORA metrics using an already available package or write one from scratch. The idea is to get information about deployments from your source control, which in this case is Github. Using an existing implementation from mprokopov, we set it up like so:
+
+```sh
+git clone https://github.com/mprokopov/dora-exporter.git
+cd dora-exporter
+```
+
+To start the application:
+
+```sh
+go build cmd/main.go -o dora_exporter
+```
+
+To run the app
+
+```sh
+nohup ./dora_exporter &
+```
+
+This implementation runs by default on port 8090 and exposes a webhook endpoint at /api/github. This webhook endpoint can then be added to Github as a webhook. 
+
+<img width="1507" alt="Screenshot 2024-08-09 at 10 57 18 AM" src="https://github.com/user-attachments/assets/9597539b-040f-48aa-98c5-c358ca6d7bf5">
+
+ For our implementation, we reverse proxied the API through the Nginx to the /dora/api/github endpoint and added this endpoint to Github.
+![Uploading Screenshot 2024-08-09 at 11.03.40 AM.png…]()
+
+### Prometheus Queries for the Metrics
+
+1. Deployment Frequency
+
+This query gets the total deployments for the DORA exporter job in the past 24 hours
+
+```
+sum(increase(github_deployments_total{job="golang-dora-exporter"}[24h]))
+```
+
+2. Lead time
+
+A ratio of the total time it takes for deployments to the total number of deployments
+```
+sum(rate(github_deployments_duration_sum{job="golang-dora-exporter"}[1h])) / 
+sum(rate(github_deployments_total{job="golang-dora-exporter"}[1h]))
+```
+
+3. Change Failure Rate
+
+This is the ratio of the rate of failed deployment to the rate of total deployment change
+
+```
+sum(rate(github_deployments_duration{job="golang-dora-exporter", status="failure"}[24h]))/sum(rate(github_deployments_total{job="golang-dora-exporter"}[24h]))
+```
+
+4. Mean time to recovery
+
+The mean time to recover from failures:
+
+```
+1 / (sum(rate(github_deployments_total{job="golang-dora-exporter"}[24h])))
+```
+
