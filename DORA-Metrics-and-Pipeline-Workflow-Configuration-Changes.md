@@ -251,12 +251,12 @@ To run the app
 nohup ./dora_exporter &
 ```
 
-This implementation runs by default on port 8090 and exposes a webhook endpoint at /api/github. This webhook endpoint can then be added to Github as a webhook. 
+This implementation runs by default on port 8090 and exposes a webhook endpoint at `/api/github`. This webhook endpoint can then be added to Github as a webhook. 
 
 <img width="1507" alt="Screenshot 2024-08-09 at 10 57 18 AM" src="https://github.com/user-attachments/assets/9597539b-040f-48aa-98c5-c358ca6d7bf5">
 
  For our implementation, we reverse proxied the API through the Nginx to the `/dora/api/github` endpoint and added this endpoint to Github.
-![Uploading Screenshot 2024-08-09 at 11.03.40 AM.png…]()
+
 
 ### Prometheus Queries for the Metrics
 
