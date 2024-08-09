@@ -162,16 +162,16 @@ jobs:
 **3. Configuration Details**:
 
 **Inputs**:
-* server_host: The IP address or hostname of the server where the Docker container will be deployed.
-* server_username: The SSH username for accessing the server.
-* server_password: The SSH password for accessing the server.
-* server_port: The SSH port on the server (default is 22).
-* context: The build context for the Docker image. This should be the path where the Dockerfile is located.
-* dockerfile: The name of the Dockerfile to use.
-* exposed_port: The port to expose the application within the Docker container.
-* host_volume_path: The path on the host machine where the Docker container should mount volumes.
-* container_volume_path: The path inside the Docker container where volumes should be mounted.
-* github_token: The GitHub token, which is automatically generated and should not be declared manually.
+* **server_host**: The IP address or hostname of the server where the Docker container will be deployed.
+* **server_username**: The SSH username for accessing the server.
+* **server_password**: The SSH password for accessing the server.
+* **server_port**: The SSH port on the server (default is 22).
+* **context**: The build context for the Docker image. This should be the path where the Dockerfile is located.
+* **dockerfile**: The name of the Dockerfile to use.
+* **exposed_port**: The port to expose the application within the Docker container.
+* **host_volume_path**: The path on the host machine where the Docker container should mount volumes.
+* **container_volume_path**: The path inside the Docker container where volumes should be mounted.
+* **github_token**: The GitHub token, which is automatically generated and should not be declared manually.
 
 **Outputs**:
 * preview-url: A URL where the deployed pull request can be previewed.
