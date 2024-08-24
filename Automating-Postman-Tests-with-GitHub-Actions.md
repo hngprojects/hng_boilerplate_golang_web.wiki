@@ -79,7 +79,7 @@ This will make the workflow active, and it will start running as scheduled.
 Navigate to the "Actions" tab in the repository.
 You can see the workflow runs, their statuses, and logs to debug if necessary.
 
-![Golang 1](https://github.com/user-attachments/assets/01a52e50-4825-456f-bce6-0bbf9f747882)
+![image](https://github.com/user-attachments/assets/12b64759-9171-47ff-b788-1c9dfaae3d11)
 
 ##  Testing and Validation
 1. Check Workflow Run: The workflow should run every 15 minutes as scheduled. You can also manually trigger it using workflow_dispatch.
