@@ -21,6 +21,7 @@ This boilerplate is designed to help you quickly set up and start developing you
 - [Continous Integration](7.-Continuous-Integration)
 - [Comprehensive Monitoring Setup with Grafana and Prometheus](https://github.com/hngprojects/hng_boilerplate_golang_web/wiki/8.-Comprehensive-monitoring-with-Prometheus-and-Grafana)
 - [DORA Metrics and Pipeline Workflow Configuration Changes](https://github.com/hngprojects/hng_boilerplate_golang_web/wiki/DORA-Metrics-and-Pipeline-Workflow-Configuration-Changes)
+- [Cypress End-Tests-with-GitHub-Actions-Workflow](https://github.com/hngprojects/hng_boilerplate_golang_web/wiki/Cypress-End%E2%80%90to%E2%80%90End-Tests-with-GitHub-Actions-Workflow)
 - [Sever Optimisation (FE)](https://github.com/hngprojects/hng_boilerplate_golang_web/wiki/Server-Infrastructure-Optimisation-(FE))
 - [Contributing](Contributing)
 - [License](License)
