@@ -1,24 +1,25 @@
-## Documentation: Automating Postman Tests with GitHub Actions
-### Overview
+# Documentation: Automating Postman Tests with GitHub Actions
+##  Overview
 This documentation outlines the steps taken to set up an automated testing workflow for the hng_boilerplate_golang_web repository using GitHub Actions. The workflow is designed to run Postman tests every 15 minutes and upload the test results to a specified API endpoint.
 
-### Objectives
-Set up a GitHub Actions workflow that runs Postman tests using Newman.
-Schedule the workflow to run every 15 minutes.
-Upload the test results to an API endpoint.
+## Objectives
+* Set up a GitHub Actions workflow that runs Postman tests using Newman.
+* Schedule the workflow to run every 15 minutes.
+* Upload the test results to an API endpoint.
 
-### Requirements
-GitHub repository: hng_boilerplate_golang_web
-A Postman collection to be tested: KimikoGolangSwagger.postman_collection.json
-GitHub Actions enabled for the repository
-An API endpoint to receive the test results
-Steps Followed on GitHub
-1. Navigating to the Repository
+## Requirements
+* GitHub repository: hng_boilerplate_golang_web
+* A Postman collection to be tested: KimikoGolangSwagger.postman_collection.json
+* GitHub Actions enabled for the repository
+* An API endpoint to receive the test results
+
+## Steps Followed on GitHub
+### 1. Navigating to the Repository
 Go to the hng_boilerplate_golang_web repository on GitHub.
-2. Creating a New Branch
+###  2. Creating a New Branch
 In the GitHub repository, click on the branch dropdown (usually shows main or master).
 Type a new branch name, such as setup-postman-tests, and press Enter to create the branch.
-3. Setting Up the Workflow File
+###  3. Setting Up the Workflow File
 Create a New File: In the new branch, navigate to the .github/workflows directory. If it does not exist, create it.
 
 Add a New File: Click on "Add file" > "Create new file".
