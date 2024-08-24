@@ -9,4 +9,4 @@
 - **Solution**: Add the `-timeout` tag to your test commands to prevent early timeout.
 
 ### Issue: Configuration Not Loading
-- **Solution**: Ensure the `app.env
+- **Solution**: Ensure the `app.env` exists
